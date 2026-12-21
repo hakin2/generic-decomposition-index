@@ -1,5 +1,14 @@
 # Graph Decomposition Index
-Continuation of [EquiTruss](https://github.com/esraabil/Equitruss) with **k-core weights**
+
+How much does the choice of graph decomposition change the cost of building a community-search index? This Java project adapts [EquiTruss](https://github.com/esraabil/Equitruss) to k-core weights, compares it with other approaches, and checks query results against an independent implementation.
+
+**[Read the benchmark report](REPORT.md)** · [Correctness checker](tools/oracle.py) · [Java source](src)
+
+### A measured trade-off
+
+On the DBLP coauthorship graph (317,080 vertices and 1,049,866 edges), the k-core variant took 5.78 seconds in total to decompose the graph and build the index. The k-truss variant took 11.33 seconds. The faster build used a larger estimated index, 15.13 MB versus 11.15 MB. The benchmark reports medians of three runs on an Apple M3 Pro.
+
+![DBLP benchmark. Total build time falls from 11.33 to 5.78 seconds while estimated index size rises from 11.15 to 15.13 MB.](docs/dblp-build-tradeoff.png)
 
 ## Method
 
